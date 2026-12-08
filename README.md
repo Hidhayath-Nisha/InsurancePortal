@@ -78,3 +78,9 @@ You’ll need Node.js with npm, Python 3.11 or later, and a Supabase project.
 Open [the portal](http://localhost:5173). Vite proxies `/api/applications` to FastAPI on port 8000. You can also check [the API response](http://127.0.0.1:8000/api/applications) or open [the FastAPI docs](http://127.0.0.1:8000/docs).
 
 Run `npm run build` to type-check and build the frontend.
+
+## Deploy to Vercel
+
+Import the repository with the **Vite** framework preset and use the repository root as the project root. Vercel serves the React build and runs [`api/applications.py`](api/applications.py) as a Python Function at `/api/applications`.
+
+In **Settings → Environment Variables**, add `SUPABASE_URL` and `SUPABASE_KEY` for Production and any Preview deployments that should read demo data. Redeploy after adding or changing the variables. Open `/api/applications` on your deployment URL to verify that it returns a JSON array.
